@@ -45,7 +45,7 @@ dependencies = [
 name = "mssf-metadata"
 version = "0.0.3"
 dependencies = [
- "windows-metadata",
+ "windows-metadata 0.101.1",
 ]
 
 [[package]]
@@ -73,7 +73,7 @@ dependencies = [
  "windows-bindgen",
  "windows-clang",
  "windows-default",
- "windows-metadata",
+ "windows-metadata 0.101.1",
  "windows-rdl",
 ]
 
@@ -103,7 +103,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "windows-default",
- "windows-metadata",
+ "windows-metadata 0.100.0",
 ]
 
 [[package]]
@@ -117,7 +117,7 @@ dependencies = [
  "quote",
  "syn",
  "windows-default",
- "windows-metadata",
+ "windows-metadata 0.100.0",
  "windows-rdl",
  "windows-threading",
 ]
@@ -147,6 +147,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d3a758dc1da4ae61aa7f93afbb505d564c72dd6431e513ed581377857896a72"
 
 [[package]]
+name = "windows-metadata"
+version = "0.101.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b3429f7cef547d2ed8939e0216898a36fa10b45f827aa9de571763d43ea9368"
+
+[[package]]
 name = "windows-rdl"
 version = "0.100.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -156,7 +162,7 @@ dependencies = [
  "quote",
  "syn",
  "windows-default",
- "windows-metadata",
+ "windows-metadata 0.100.0",
 ]
 
 [[package]]
