@@ -45,7 +45,7 @@ dependencies = [
 name = "mssf-metadata"
 version = "0.0.3"
 dependencies = [
- "windows-metadata",
+ "windows-metadata 0.100.0",
 ]
 
 [[package]]
@@ -72,9 +72,9 @@ version = "0.0.0"
 dependencies = [
  "windows-bindgen",
  "windows-clang",
- "windows-default",
- "windows-metadata",
- "windows-rdl",
+ "windows-default 0.100.0",
+ "windows-metadata 0.100.0",
+ "windows-rdl 0.101.0",
 ]
 
 [[package]]
@@ -102,8 +102,8 @@ checksum = "c6bb7c22ca81c6dc1554fd328c12697b4b0ad5c45081df2c3c9a3f89cc467da2"
 dependencies = [
  "proc-macro2",
  "quote",
- "windows-default",
- "windows-metadata",
+ "windows-default 0.100.0",
+ "windows-metadata 0.100.0",
 ]
 
 [[package]]
@@ -116,9 +116,9 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn",
- "windows-default",
- "windows-metadata",
- "windows-rdl",
+ "windows-default 0.100.0",
+ "windows-metadata 0.100.0",
+ "windows-rdl 0.100.0",
  "windows-threading",
 ]
 
@@ -127,6 +127,12 @@ name = "windows-default"
 version = "0.100.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d4882bb065b03115aa8891d44d076bbe843d286d8bfd0b55caaa4b049141a712"
+
+[[package]]
+name = "windows-default"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "086d04809212e8084a3736b19de1c1a9bcd30fbf834eb71375e1f1417201a8ea"
 
 [[package]]
 name = "windows-link"
@@ -147,6 +153,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d3a758dc1da4ae61aa7f93afbb505d564c72dd6431e513ed581377857896a72"
 
 [[package]]
+name = "windows-metadata"
+version = "0.101.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b3429f7cef547d2ed8939e0216898a36fa10b45f827aa9de571763d43ea9368"
+
+[[package]]
 name = "windows-rdl"
 version = "0.100.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -155,8 +167,21 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn",
- "windows-default",
- "windows-metadata",
+ "windows-default 0.100.0",
+ "windows-metadata 0.100.0",
+]
+
+[[package]]
+name = "windows-rdl"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b6d0b68a79d7d0f00635cdeb63efc838a53277f311e9ac6e53c7189df6153657"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
+ "windows-default 0.101.0",
+ "windows-metadata 0.101.1",
 ]
 
 [[package]]
