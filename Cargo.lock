@@ -3,65 +3,26 @@
 version = 4
 
 [[package]]
-name = "cfg-if"
-version = "1.0.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
-
-[[package]]
-name = "clang-sys"
-version = "1.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b023947811758c97c59bf9d1c188fd619ad4718dcaa767947df1cadb14f39f4"
-dependencies = [
- "glob",
- "libc",
- "libloading",
-]
-
-[[package]]
-name = "glob"
-version = "0.3.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0cc23270f6e1808e30a928bdc84dea0b9b4136a8bc82338574f23baf47bbd280"
-
-[[package]]
-name = "libc"
-version = "0.2.186"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
-
-[[package]]
-name = "libloading"
-version = "0.8.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d7c4b02199fee7c5d21a5ae7d8cfa79a6ef5bb2fc834d6e9058e89c825efdc55"
-dependencies = [
- "cfg-if",
- "windows-link 0.2.1",
-]
-
-[[package]]
 name = "mssf-metadata"
 version = "0.0.3"
 dependencies = [
- "windows-metadata",
+ "windows-metadata 0.102.0",
 ]
 
 [[package]]
 name = "proc-macro2"
-version = "1.0.106"
+version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934"
+checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
 ]
 
 [[package]]
 name = "quote"
-version = "1.0.46"
+version = "1.0.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dfbc457d0c7a0759a614551b11a6409e5951f6c7537be1f1b7682b9ae9230368"
+checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
 ]
@@ -72,9 +33,10 @@ version = "0.0.0"
 dependencies = [
  "windows-bindgen",
  "windows-clang",
- "windows-default",
- "windows-metadata",
- "windows-rdl",
+ "windows-default 0.102.1",
+ "windows-metadata 0.101.1",
+ "windows-metadata 0.102.0",
+ "windows-rdl 0.102.0",
 ]
 
 [[package]]
@@ -90,80 +52,96 @@ dependencies = [
 
 [[package]]
 name = "unicode-ident"
-version = "1.0.24"
+version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "windows-bindgen"
-version = "0.100.0"
+version = "0.103.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6bb7c22ca81c6dc1554fd328c12697b4b0ad5c45081df2c3c9a3f89cc467da2"
+checksum = "67598544cfa118f2786703620bbdcc7d294a69cb498d74118560d0a59a1b2c84"
 dependencies = [
  "proc-macro2",
  "quote",
- "windows-default",
- "windows-metadata",
+ "windows-default 0.102.1",
+ "windows-metadata 0.102.0",
 ]
 
 [[package]]
 name = "windows-clang"
-version = "0.100.0"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "114f9f1ad86f74416f291b19e31f8f9d3885d98046d9bddc99931f8d1ab23053"
+checksum = "02caa9862f87869f43d4d47744e550f5bca20bfed6bf5ed846f2bc69e4180ce7"
 dependencies = [
- "clang-sys",
  "proc-macro2",
  "quote",
- "syn",
- "windows-default",
- "windows-metadata",
- "windows-rdl",
- "windows-threading",
+ "windows-clang-sys",
+ "windows-metadata 0.101.1",
+ "windows-rdl 0.101.0",
+]
+
+[[package]]
+name = "windows-clang-sys"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "86d56e3847dedd70bb3b5c1ec94cdbc7a4c82af38c83131137aa460998c64b20"
+dependencies = [
+ "windows-link",
 ]
 
 [[package]]
 name = "windows-default"
-version = "0.100.0"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4882bb065b03115aa8891d44d076bbe843d286d8bfd0b55caaa4b049141a712"
+checksum = "086d04809212e8084a3736b19de1c1a9bcd30fbf834eb71375e1f1417201a8ea"
+
+[[package]]
+name = "windows-default"
+version = "0.102.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "647413398b9a677ab6a4b532c5d7ccbbaa4b67b32c144a57d439af83b7e86c1f"
 
 [[package]]
 name = "windows-link"
-version = "0.2.1"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
-
-[[package]]
-name = "windows-link"
-version = "0.100.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b39de7c7fe78858b0144c50c3fc000bab3be17d5e9b85b1053871693c7f7415"
+checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
 
 [[package]]
 name = "windows-metadata"
-version = "0.100.0"
+version = "0.101.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d3a758dc1da4ae61aa7f93afbb505d564c72dd6431e513ed581377857896a72"
+checksum = "0b3429f7cef547d2ed8939e0216898a36fa10b45f827aa9de571763d43ea9368"
+
+[[package]]
+name = "windows-metadata"
+version = "0.102.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c2273170091edfe338bd42860f569d8714e59c25dade78e8a8e586a062aa8fe3"
 
 [[package]]
 name = "windows-rdl"
-version = "0.100.0"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9fec90978da14e3ebd4a9b4347d3e17351804aafed9676a955d82b022747f789"
+checksum = "b6d0b68a79d7d0f00635cdeb63efc838a53277f311e9ac6e53c7189df6153657"
 dependencies = [
  "proc-macro2",
  "quote",
  "syn",
- "windows-default",
- "windows-metadata",
+ "windows-default 0.101.0",
+ "windows-metadata 0.101.1",
 ]
 
 [[package]]
-name = "windows-threading"
-version = "0.100.0"
+name = "windows-rdl"
+version = "0.102.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cff005f1c94bffb9b073230837d3448d0e0ba3cf11c34b6f1f7d4c3875eded09"
+checksum = "9a496c67cd01dec96667118452c7d53a3cd60f1d3d07ca7995f0697a8ab4d580"
 dependencies = [
- "windows-link 0.100.0",
+ "proc-macro2",
+ "quote",
+ "syn",
+ "windows-default 0.102.1",
+ "windows-metadata 0.102.0",
 ]
