@@ -93,7 +93,8 @@ fn preserves_idl_type_spelling() {
 fn type_definitions_are_unique_and_complete() {
     let index = windows_metadata::reader::Index::read(committed_winmd()).unwrap();
     let definitions = index.types().collect::<Vec<_>>();
-    assert_eq!(definitions.len(), 1_278);
+    // The new projection no longer emits an empty FabricTypes.Apis container.
+    assert_eq!(definitions.len(), 1_277);
 
     let mut names = BTreeSet::new();
     for definition in definitions {
@@ -178,12 +179,20 @@ fn package_bindgen_supports_default_metadata() {
         "--out".to_string(),
         output.to_string_lossy().into_owned(),
         "--package".to_string(),
+        "--full".to_string(),
         "--filter".to_string(),
         "Windows.ServiceFabric.FabricTypes".to_string(),
+        "Windows.ServiceFabric.FabricCommon.IFabricAsyncOperationContext".to_string(),
     ];
     windows_bindgen::bindgen(args);
 
     assert!(output.join("Cargo.toml").is_file());
-    assert!(output.join("src").is_dir());
+    let namespaces = output.join("src").join("Windows").join("ServiceFabric");
+    let types = std::fs::read_to_string(namespaces.join("FabricTypes").join("mod.rs")).unwrap();
+    assert!(types.contains("pub struct FABRIC_HEALTH_STATE(pub i32);"));
+    assert!(types.contains("pub type FABRIC_URI = windows_core::PCWSTR;"));
+    let common = std::fs::read_to_string(namespaces.join("FabricCommon").join("mod.rs")).unwrap();
+    assert!(common.contains("unsafe impl Send for IFabricAsyncOperationContext {}"));
+    assert!(common.contains("unsafe impl Sync for IFabricAsyncOperationContext {}"));
     std::fs::remove_dir_all(output).unwrap();
 }

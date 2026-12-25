@@ -12,7 +12,7 @@ Currently the public idl version used is SF 11.1.
 # Code Generation Dependencies
 The use of this repo as a dependency does not require these dependencies.
 * Rust stable toolchain
-* Visual Studio C++ build tools and a Windows 10 or 11 SDK (for `midl.exe`)
+* Visual Studio C++ build tools with CMake/Ninja and a Windows 10 or 11 SDK (for `midl.exe`)
 * PowerShell 7 (`pwsh`)
 * [`just`](https://github.com/casey/just)
 

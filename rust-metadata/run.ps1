@@ -52,5 +52,21 @@ Enter-VsDevShell -VsInstallPath $vsPath -SkipAutomaticLocation -DevCmdArguments 
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $scriptDir
+if (-not $env:LIBCLANG_PATH) {
+    $metadata = cargo metadata --locked --format-version 1 | ConvertFrom-Json
+    if ($LASTEXITCODE) { throw 'Cargo metadata failed while locating the native clang sources.' }
+    $clangPackage = @($metadata.packages | Where-Object name -eq 'windows-clang-sys')
+    if ($clangPackage.Count -ne 1) { throw 'Expected exactly one windows-clang-sys dependency.' }
+    $source = Split-Path -Parent $clangPackage[0].manifest_path
+    $nativeRoot = Join-Path (Split-Path -Parent $scriptDir) "target\windows-clang-$($clangPackage[0].version)"
+    $nativeCrate = Join-Path $nativeRoot 'crates\libs\clang-sys'
+    New-Item -ItemType Directory -Force (Join-Path $nativeCrate 'src') | Out-Null
+    Copy-Item -LiteralPath (Join-Path $source 'native') -Destination $nativeCrate -Recurse -Force
+    Copy-Item -LiteralPath (Join-Path $source 'src\lib.rs') -Destination (Join-Path $nativeCrate 'src') -Force
+    & pwsh -NoProfile -File (Join-Path $nativeCrate 'native\build.ps1') -Ensure |
+        Tee-Object -Variable nativeOutput | Out-Host
+    if ($LASTEXITCODE) { throw 'Building the matched clang native libraries failed.' }
+    $env:LIBCLANG_PATH = [string]($nativeOutput | Select-Object -Last 1)
+}
 cargo run --release --locked --bin sf-winmd-gen
 exit $LASTEXITCODE
