@@ -3,13 +3,17 @@
 ## Prerequisites
 
 - Rust stable toolchain
-- Visual Studio with the C++ build tools workload
+- Visual Studio with the C++ build tools workload and CMake/Ninja component
 - A Windows 10 or 11 SDK containing the x64 `midl.exe`
 - PowerShell 7 (`pwsh`)
 - [`just`](https://github.com/casey/just)
 
-The generator provisions its pinned libclang release on first use, so the first
-run requires network access.
+The generator builds its version-matched libclang/native companion pair on
+first use, downloading the pinned LLVM development archive. This requires
+network access and additional disk space; subsequent runs reuse the native
+build under `target/windows-clang-0.101.0/`. Alternatively, set
+`LIBCLANG_PATH` to a directory containing a matched `libclang.dll` and
+`windows_clang.dll` pair for `windows-clang-sys` 0.101.0.
 
 Install `just` on Windows with one of these supported methods:
 
